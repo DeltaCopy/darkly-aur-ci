@@ -14,4 +14,4 @@
 
 
   ## Latest version
-  <img src="https://img.shields.io/badge/darkly-v0.5.49-orange" alt="darkly-v0.5.49">
+  <img src="https://img.shields.io/badge/darkly-null-orange" alt="darkly-null">
