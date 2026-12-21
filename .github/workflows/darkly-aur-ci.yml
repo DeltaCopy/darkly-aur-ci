@@ -1,8 +1,6 @@
 # Test build Darkly
 name: Darkly AUR CI
-on:
-  schedule:
-    - cron: "0 00 * * *" # At 00:00 daily
+on: workflow_dispatch
 env:
   REPO_DEV: Bali10050
   REPO_NAME: darkly
