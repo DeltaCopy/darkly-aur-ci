@@ -57,7 +57,7 @@ jobs:
           git add README.md
           git commit --allow-empty -m "[Darkly AUR CI]: Update version"
           git push --force -v
-  TestPackages:
+  UpdatePackages:
     needs: GetLatestVersion
     runs-on: ubuntu-latest
     container: archlinux:latest
@@ -87,22 +87,53 @@ jobs:
       - name: Set parallel makeflags
         run: sed -i 's/.*MAKEFLAGS=.*/MAKEFLAGS="-j $(nproc)"/' /etc/makepkg.conf
 
+      - name: Create SSH AUR config & clone
+        env:
+          AUR_PRIV: ${{ secrets.AUR_P1 }}
+        run: |
+          mkdir -p /home/builduser/.ssh
+          touch /home/builduser/.ssh/known_hosts
+          
+          cp $GITHUB_WORKSPACE/.github/assets/ssh_config /home/builduser/.ssh/config
+
+          chmod -vR 600 /home/builduser/.ssh/* 
+
+          ssh-keyscan -v -t rsa,ecdsa,ed25519 aur.archlinux.org >>/home/builduser/.ssh/known_hosts
+
+          echo "$AUR_PRIV" > /home/builduser/.ssh/aur
+          chmod -R 600 /home/builduser/.ssh/aur*
+
+          ssh-keygen -vy -f /home/builduser/.ssh/aur > /home/builduser/.ssh/aur.pub
+
+          chown -vR builduser:builduser /home/builduser
+
+      - name: Git clone AUR repos
+        run: |
+          sudo -u builduser bash -c 'git clone ${{ env.AUR_DARKLY_REPO }} /tmp/darkly'
+
+          git config --global --add safe.directory '/tmp/darkly'
+
+          git config --global user.name ${{ env.GIT_USER}}
+          git config --global user.email ${{ env.GIT_EMAIL}}
+      
+
       - name: Update package files
         run: |
-          mkdir -p /tmp/darkly/
+          echo ${{ needs.GetLatestVersion.outputs.VERSION }}
+          echo RELEASE_VERSION=${{ needs.GetLatestVersion.outputs.VERSION }} >> "$GITHUB_ENV"
+
+          latest_tag=$(echo ${{ needs.GetLatestVersion.outputs.VERSION }}| sed 's/v//')
 
           cp $GITHUB_WORKSPACE/.github/assets/PKGBUILD.template /tmp/darkly/PKGBUILD
           cp $GITHUB_WORKSPACE/.github/assets/.SRCINFO.template /tmp/darkly/.SRCINFO
 
-          latest_tag=$(echo ${{ needs.GetLatestVersion.outputs.VERSION }}| sed 's/v//')
-
           sed -i 's/${version}/'${latest_tag}'/' /tmp/darkly/PKGBUILD
           sed -i 's/${version}/'${latest_tag}'/' /tmp/darkly/.SRCINFO
-
+          
           sha256sum_darkly=$(curl -Ls https://github.com/$REPO_DEV/$REPO_NAME/archive/refs/tags/v${latest_tag}.tar.gz | sha256sum | awk {'print $1'})
 
-          sed -i 's/${sha256sums}/'${sha256sum_darkly}'/' /tmp/darkly/PKGBUILD
-          sed -i 's/${sha256sums}/'${sha256sum_darkly}'/' /tmp/darkly/.SRCINFO
+          sed -i 's/${sha256sums}/'${sha256sum_darkly}'/' /tmp/darkly/PKGBUILD && cp /tmp/darkly/PKGBUILD $GITHUB_WORKSPACE
+          sed -i 's/${sha256sums}/'${sha256sum_darkly}'/' /tmp/darkly/.SRCINFO && cp /tmp/darkly/.SRCINFO $GITHUB_WORKSPACE
           chown -R builduser:builduser /tmp/darkly
 
           git config --global --add safe.directory $GITHUB_WORKSPACE
@@ -112,7 +143,7 @@ jobs:
           git add PKGBUILD .SRCINFO
           git commit --allow-empty -m "[Darkly AUR CI]: Update PKGBUILD"
           git push --force -v
-
+          
       - name: Print pkgbuild & .srcinfo
         run: |
           echo "#############################"
