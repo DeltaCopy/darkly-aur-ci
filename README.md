@@ -8,8 +8,6 @@
 
   - https://aur.archlinux.org/packages/darkly
 
-  - https://aur.archlinux.org/packages/darkly-bin
-
   [![Darkly AUR CI](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml/badge.svg)](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml)
 
 

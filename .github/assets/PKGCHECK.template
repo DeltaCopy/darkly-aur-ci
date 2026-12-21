@@ -1,0 +1,8 @@
+package:
+    name: darky
+    type: aur
+    url: https://aur.archlinux.org/packages/darkly
+    source: https://github.com/Bali10050/Darkly
+    version: $version
+    update-required: $update-required
+    last-checked: $last-checked
