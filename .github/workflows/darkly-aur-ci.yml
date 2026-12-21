@@ -51,7 +51,9 @@ jobs:
             [![Darkly AUR CI](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml/badge.svg)](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml)
 
             ## Latest version
-            <img src="https://img.shields.io/badge/darkly-${{ steps.step_version.outputs.VERSION }}-orange" alt="darkly-${{ steps.step_version.outputs.VERSION }}">
+            <a href="https://github.com/Bali10050/Darkly/releases">            
+              <img src="https://img.shields.io/badge/darkly-${{ steps.step_version.outputs.VERSION }}-orange" alt="darkly-${{ steps.step_version.outputs.VERSION }}">
+            </a>
           EOF
           git config --global user.name $GIT_USER
           git config --global user.email $GIT_EMAIL
