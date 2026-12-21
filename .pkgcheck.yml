@@ -2,7 +2,7 @@ package:
     name: darky
     type: aur
     url: https://aur.archlinux.org/packages/darkly
-    source: https://github.com/Bali10050/Darkly
+    source: https://github.com/Bali10050/Darkly/archive/refs/tags/v0.6.0.tar.gz
     version: 0.6.0
-    update-required: true
-    last-checked: 2026-12-21 14:55:47
+    update-required: false
+    last-checked: 2026-12-21 15:07:28
