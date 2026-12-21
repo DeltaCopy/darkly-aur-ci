@@ -1,15 +1,13 @@
   # darkly-aur-ci
 
-  Scheduled pipeline to publish updated PKGBUILD/s for darkly and darkly-bin AUR packages.
+  Scheduled pipeline to publish updated PKGBUIL for darkly AUR package.
 
   Upstream repository: https://github.com/Bali10050/Darkly
 
-  AUR packages:
-
-  - https://aur.archlinux.org/packages/darkly
+  AUR package: https://aur.archlinux.org/packages/darkly
 
   [![Darkly AUR CI](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml/badge.svg)](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml)
 
 
   ## Latest version
-  <img src="https://img.shields.io/badge/darkly-0.6.0-orange" alt="darkly-0.6.0">
+  0.6.0
