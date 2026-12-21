@@ -71,7 +71,8 @@ jobs:
       - name: Install base-devel, git packages
         run: |
           # base-devel includes build dependencies (fakeroot, make, gcc, pkgconf)
-          pacman -Syq base-devel git --noconfirm
+          # openssh required for creating the ssh aur config
+          pacman -Syq base-devel git  openssh --noconfirm
 
       - name: Checkout local
         uses: actions/checkout@v6.0.2
