@@ -10,4 +10,4 @@
 
 
   ## Latest version
-  0.6.0
+  <img src="https://img.shields.io/badge/darkly-0.6.0-orange" alt="darkly-0.6.0">
