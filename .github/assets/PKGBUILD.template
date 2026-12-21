@@ -17,6 +17,8 @@ build_dir="build_kf6"
 makedepends=(
   'cmake'
   'extra-cmake-modules'
+  'kwin'
+  'vulkan-headers'
 )
 
 options=(!emptydirs)
