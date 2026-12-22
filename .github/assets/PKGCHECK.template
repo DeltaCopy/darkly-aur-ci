@@ -1,5 +1,5 @@
 package:
-    name: darky
+    name: darkly
     type: aur
     url: https://aur.archlinux.org/packages/darkly
     source: https://github.com/Bali10050/Darkly/archive/refs/tags/v$version.tar.gz
