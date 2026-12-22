@@ -1,8 +1,6 @@
 # Test build Darkly
 name: Darkly AUR CI
-on: 
-  schedule:
-    - cron: "0 00 * * *" # At 00:00 daily
+on: workflow_dispatch
 env:
   REPO_DEV: Bali10050
   REPO_NAME: darkly
@@ -166,6 +164,14 @@ jobs:
               sed -i "s/\$version/${{ env.RELEASE_VERSION }}/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
               sed -i "s/\$update-required/true/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
               sed -i "s/\$last-checked/$(date '+%Y-%m-%d %H:%M:%S')/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+
+              if [ -f  /tmp/.darkly-build ]; then
+                sudo -u builduser bash -c 'cd /tmp/darkly; git remote add aur "ssh://aur@aur.archlinux.org/darkly.git"; \
+                git config --global user.name ${{ env.GIT_USER}}
+                git config --global user.email ${{ env.GIT_EMAIL}}
+                git add -fv PKGBUILD .SRCINFO && git commit -m "[GitHub DeltaCopy/darkly-aur-ci]: Version ${{ env.RELEASE_VERSION }}" && git push -v aur master'
+              fi
+
             ;;
             0)
               echo "Update not required"
