@@ -35,28 +35,6 @@ jobs:
         with:
           repository: ${{ github.repository }}
 
-      - name: Update README
-        run: |
-          echo ${{ steps.step_version.outputs.VERSION }}
-          cat << EOF > README.md
-            # darkly-aur-ci
-
-            Scheduled pipeline to publish updated PKGBUILD for darkly AUR package.
-
-            Upstream repository: https://github.com/Bali10050/Darkly
-
-            AUR package: https://aur.archlinux.org/packages/darkly
-
-            [![Darkly AUR CI](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml/badge.svg)](https://github.com/DeltaCopy/darkly-aur-ci/actions/workflows/darkly-aur-ci.yml)
-
-            ## Latest version
-            <img src="https://img.shields.io/badge/darkly-${{ steps.step_version.outputs.VERSION }}-orange" alt="darkly-${{ steps.step_version.outputs.VERSION }}">
-          EOF
-          git config --global user.name $GIT_USER
-          git config --global user.email $GIT_EMAIL
-          git add README.md
-          git commit --allow-empty -m "[Darkly AUR CI]: Update version"
-          git push --force -v
   UpdatePackages:
     needs: GetLatestVersion
     runs-on: ubuntu-latest
