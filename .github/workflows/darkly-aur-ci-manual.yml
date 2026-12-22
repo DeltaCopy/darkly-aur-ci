@@ -30,11 +30,6 @@ jobs:
 
           echo "VERSION=$tagname" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout local
-        uses: actions/checkout@v6.0.2
-        with:
-          repository: ${{ github.repository }}
-
   UpdatePackages:
     needs: GetLatestVersion
     runs-on: ubuntu-latest
