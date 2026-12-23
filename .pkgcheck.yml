@@ -4,5 +4,5 @@ package:
     url: https://aur.archlinux.org/packages/darkly
     source: https://github.com/Bali10050/Darkly/archive/refs/tags/v0.6.1.tar.gz
     version: 0.6.1
-    update-required: true
-    last-checked: 2026-12-22 08:28:33
+    update-required: false
+    last-checked: 2026-12-23 05:45:22
