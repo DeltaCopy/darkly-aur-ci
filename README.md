@@ -1,6 +1,6 @@
   # darkly-aur-ci
 
-  Scheduled pipeline to publish updated PKGBUIL for darkly AUR package.
+  Scheduled pipeline to publish updated PKGBUILD for darkly AUR package.
 
   Upstream repository: https://github.com/Bali10050/Darkly
 
